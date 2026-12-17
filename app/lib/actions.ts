@@ -7,15 +7,21 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 
+let sqlClient: ReturnType<typeof postgres> | null = null;
+
 function getSql() {
-  const url = process.env.POSTGRES_URL;
-  if (!url) {
-    throw new Error('Variabel POSTGRES_URL tidak ditemukan di Environment Variables Vercel.');
+  if (!sqlClient) {
+    const url = process.env.POSTGRES_URL;
+    if (!url) {
+      throw new Error('Variabel POSTGRES_URL tidak ditemukan di Environment Variables Vercel.');
+    }
+    sqlClient = postgres(url, {
+      ssl: 'require',
+      prepare: false,
+      connect_timeout: 10,
+    });
   }
-  return postgres(url, {
-    ssl: 'require',
-    connect_timeout: 10,
-  });
+  return sqlClient;
 }
 
 const FormSchema = z.object({
