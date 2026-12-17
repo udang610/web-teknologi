@@ -64,8 +64,8 @@ export function DeleteInvoice({ id }: { id: string }) {
         >
           <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100">
-                <ExclamationTriangleIcon className="h-6 w-6 text-red-600" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100">
+                <ExclamationTriangleIcon className="h-6 w-6 text-blue-600" />
               </div>
               <div className="flex-1">
                 <h3
@@ -93,7 +93,7 @@ export function DeleteInvoice({ id }: { id: string }) {
                 type="button"
                 disabled={isPending}
                 onClick={handleDelete}
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500 disabled:opacity-50"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50"
               >
                 {isPending ? 'Menghapus...' : 'Ya, Hapus'}
               </button>
